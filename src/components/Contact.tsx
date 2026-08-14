@@ -9,7 +9,6 @@ import { personal, projectTypeOptions } from "@/data/content";
 
 type Status = "idle" | "loading" | "success" | "error";
 type Mode = "contact" | "project";
-type Currency = "USD" | "KES";
 
 const fieldInputClass =
   "w-full rounded-xl border border-border bg-background-elevated px-4 py-3 text-sm text-foreground placeholder:text-muted/60 outline-none transition-colors focus:border-brand-blue-bright";
@@ -185,7 +184,6 @@ function ProjectRequestForm() {
   const [fileError, setFileError] = useState<string>();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [projectType, setProjectType] = useState("");
-  const [currency, setCurrency] = useState<Currency>("USD");
 
   function onFileChange(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0] ?? null;
@@ -229,10 +227,6 @@ function ProjectRequestForm() {
     }
     data.delete("projectTypeOther");
 
-    const budgetAmount = String(data.get("budget") ?? "").trim();
-    data.set("budget", budgetAmount ? `${currency === "KES" ? "KSh" : "$"} ${budgetAmount}` : "");
-    data.delete("currency");
-
     try {
       const res = await fetch("/api/project-request", {
         method: "POST",
@@ -243,7 +237,6 @@ function ProjectRequestForm() {
       form.reset();
       setProposalFile(null);
       setProjectType("");
-      setCurrency("USD");
     } catch (err) {
       setStatus("error");
       setErrorMessage(err instanceof Error ? err.message : undefined);
@@ -258,26 +251,11 @@ function ProjectRequestForm() {
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Email" name="email" type="email" required />
-        <div className="flex flex-col gap-2 text-sm">
-          <span className="text-muted">Budget (optional)</span>
-          <div className="flex gap-2">
-            <select
-              name="currency"
-              value={currency}
-              onChange={(e) => setCurrency(e.target.value as Currency)}
-              aria-label="Currency"
-              className={`${fieldInputClass} w-[104px] shrink-0 px-2`}
-            >
-              <option value="USD">USD ($)</option>
-              <option value="KES">KES (KSh)</option>
-            </select>
-            <input
-              name="budget"
-              placeholder={currency === "USD" ? "e.g. 500 - 1000" : "e.g. 50,000 - 100,000"}
-              className={fieldInputClass}
-            />
-          </div>
-        </div>
+        <Field
+          label="Budget (optional)"
+          name="budget"
+          placeholder="e.g. $500 - $1000 or KSh 50,000 - 100,000"
+        />
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <Field
