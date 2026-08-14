@@ -32,8 +32,9 @@ export async function sendAutoReply({
   await transporter.sendMail({
     from: `"${personal.name}" <${process.env.GMAIL_USER}>`,
     to,
+    envelope: { from: process.env.GMAIL_USER, to },
     subject: `Thanks for reaching out, ${firstName}!`,
-    text: `Hi ${firstName},\n\nThanks for your ${kind} — I've received it and I'm currently reviewing it. I'll get back to you within 1-2 business days.\n\nBest,\n${personal.name}\n${personal.title}`,
+    text: `Hi ${firstName},\n\nThanks for your ${kind} — I've received it and I'm currently reviewing it. I'll get back to you within 1-2 business days.\n\nBest,\n${personal.name}\n${personal.title}\n\n(If this landed in spam/promotions, marking it "Not spam" helps future replies reach your inbox.)`,
   });
 
   return { sent: true as const };
@@ -57,8 +58,9 @@ export async function sendOwnerNotification({
   }
 
   await transporter.sendMail({
-    from: `"Portfolio Site" <${process.env.GMAIL_USER}>`,
+    from: `"${personal.name} Portfolio" <${process.env.GMAIL_USER}>`,
     to: ownerEmail,
+    envelope: { from: process.env.GMAIL_USER, to: ownerEmail },
     replyTo,
     subject,
     text,

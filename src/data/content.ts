@@ -92,6 +92,7 @@ export const experience: Experience[] = [
       "Leading end-to-end development of the Somo Serve Recruitment Portal (SSRP), a full-stack recruitment and labour deployment platform",
       "Architecting backend systems using Node.js, Prisma, PostgreSQL, and Redis; overseeing front-end development in React",
       "Directing deployment pipelines targeting Railway (backend) and Vercel (frontend) for production delivery",
+      "Built the internal control panel used by staff to manage applications and the other internal systems onboarded to the platform",
       "Designing and producing marketing materials, brand assets, and visual communications to support the company's outreach",
       "Collaborating with management to align technical solutions with business and client requirements",
     ],
@@ -113,6 +114,7 @@ export const experience: Experience[] = [
     points: [
       "Delivering on-demand full-stack web and software solutions for clients across various industries",
       "Building and maintaining responsive, scalable applications aligned to client specifications",
+      "Helping client companies scale up by offering timely IT technical advice and guidance on their systems",
     ],
   },
   {
@@ -166,7 +168,7 @@ export const projects: Project[] = [
     slug: "somo-serve-recruitment-portal",
     title: "Somo Serve Recruitment Portal (SSRP)",
     description:
-      "A full-stack recruitment and labour deployment platform built for Somo Serve — architected the backend (Node.js, Prisma, PostgreSQL, Redis) and directed the React frontend, with production pipelines deployed to Railway and Vercel.",
+      "A full-stack recruitment and labour deployment platform built for Somo Serve — architected the backend (Node.js, Prisma, PostgreSQL, Redis) and directed the React frontend, with production pipelines deployed to Railway and Vercel. Also built the internal control panel used by staff to manage applications and the other internal systems onboarded to the platform.",
     tech: ["Node.js", "Prisma", "PostgreSQL", "Redis", "React"],
     liveUrl: "https://apply.somoserve.com",
     highlight: "Leading as Lead Software Engineer",
@@ -254,16 +256,16 @@ export interface Testimonial {
 
 export const testimonials: Testimonial[] = [
   {
-    name: "Daniel Kariuki",
-    role: "Operations Lead, Somo Serve Management Company",
+    name: "Irene Mwaniki",
+    role: "Operations Manager, Somo Serve Management Company Limited",
     quote:
       "Victor took our recruitment portal from a rough idea to a production system our team relies on daily. He's meticulous about the details and always thinking about the business impact, not just the code.",
   },
   {
-    name: "Irene Wambui",
-    role: "Client, Favio Sorts",
+    name: "Nicodemus Malombe",
+    role: "Client — Personal Portfolio Design",
     quote:
-      "We handed Victor a fairly loose brief and a tight deadline, and he delivered a clean, reliable web app ahead of schedule — with clear communication the entire way through. Exactly what you want from a freelance developer.",
+      "Victor designed and built my personal portfolio exactly how I pictured it — clean, professional, and delivered ahead of schedule. He explained his design choices clearly and turned around changes fast whenever I asked.",
   },
 ];
 
