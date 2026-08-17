@@ -1,19 +1,21 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Menu, X, Download } from "lucide-react";
 import { personal } from "@/data/content";
 
 const links = [
-  { href: "#about", label: "About" },
-  { href: "#stack", label: "Stack" },
-  { href: "#projects", label: "Projects" },
-  { href: "#graphic-design", label: "Design" },
-  { href: "#achievements", label: "Achievements" },
-  { href: "#testimonials", label: "Testimonials" },
-  { href: "#blog", label: "Blog" },
-  { href: "#faq", label: "FAQ" },
-  { href: "#contact", label: "Contact" },
+  { href: "/", label: "Home" },
+  { href: "/about#about", label: "About" },
+  { href: "/about#stack", label: "Stack" },
+  { href: "/about#projects", label: "Projects" },
+  { href: "/about#graphic-design", label: "Design" },
+  { href: "/about#achievements", label: "Achievements" },
+  { href: "/about#testimonials", label: "Testimonials" },
+  { href: "/about#blog", label: "Blog" },
+  { href: "/about#faq", label: "FAQ" },
+  { href: "/about#contact", label: "Contact" },
 ];
 
 export default function Navbar() {
@@ -34,19 +36,19 @@ export default function Navbar() {
       }`}
     >
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <a href="#home" className="font-display text-lg font-semibold text-brand-white">
+        <Link href="/" className="font-display text-lg font-semibold text-brand-white">
           Victor<span className="text-gradient">.dev</span>
-        </a>
+        </Link>
 
         <ul className="hidden items-center gap-7 lg:flex">
           {links.map((link) => (
             <li key={link.href}>
-              <a
+              <Link
                 href={link.href}
                 className="text-sm text-muted transition-colors hover:text-brand-blue-bright"
               >
                 {link.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -61,12 +63,12 @@ export default function Navbar() {
             <Download size={15} />
             Resume
           </a>
-          <a
-            href="#contact"
+          <Link
+            href="/about#contact"
             className="inline-flex items-center gap-2 rounded-full bg-brand-blue px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-brand-blue-dim"
           >
             Contact Me
-          </a>
+          </Link>
         </div>
 
         <button
@@ -83,13 +85,13 @@ export default function Navbar() {
           <ul className="flex flex-col gap-4">
             {links.map((link) => (
               <li key={link.href}>
-                <a
+                <Link
                   href={link.href}
                   onClick={() => setOpen(false)}
                   className="block text-sm text-muted hover:text-brand-blue-bright"
                 >
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -103,13 +105,13 @@ export default function Navbar() {
               <Download size={15} />
               Resume
             </a>
-            <a
-              href="#contact"
+            <Link
+              href="/about#contact"
               onClick={() => setOpen(false)}
               className="inline-flex items-center justify-center gap-2 rounded-full bg-brand-blue px-4 py-2 text-sm font-medium text-white"
             >
               Contact Me
-            </a>
+            </Link>
           </div>
         </div>
       ) : null}

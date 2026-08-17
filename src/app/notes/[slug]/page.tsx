@@ -32,7 +32,7 @@ export default async function NotePage({ params }: { params: Promise<{ slug: str
     <article className="py-20 sm:py-28">
       <Container className="max-w-3xl">
         <Link
-          href="/#blog"
+          href="/about#blog"
           className="mb-10 inline-flex items-center gap-1.5 text-sm font-medium text-brand-blue-bright transition-opacity hover:opacity-80"
         >
           <ArrowLeft size={14} />

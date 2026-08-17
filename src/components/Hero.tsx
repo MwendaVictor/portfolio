@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { Download, Mail, ArrowDown } from "lucide-react";
+import Link from "next/link";
+import { Download, Mail, ArrowDown, ArrowRight } from "lucide-react";
 import { personal, projects } from "@/data/content";
 import { Container } from "@/components/ui/Section";
 
@@ -26,13 +27,20 @@ export default function Hero() {
           <p className="max-w-xl text-lg text-muted">{personal.summary}</p>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
-            <a
-              href="#contact"
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-2 rounded-full bg-brand-green px-6 py-3 text-sm font-semibold text-background transition-colors hover:bg-brand-green/85"
+            >
+              Learn more about Victor
+              <ArrowRight size={16} />
+            </Link>
+            <Link
+              href="/about#contact"
               className="inline-flex items-center gap-2 rounded-full bg-brand-blue px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-blue-dim"
             >
               <Mail size={16} />
               Contact Me
-            </a>
+            </Link>
             <a
               href={personal.resumeUrl}
               target="_blank"
@@ -66,13 +74,13 @@ export default function Hero() {
         </div>
       </Container>
 
-      <a
-        href="#about"
-        aria-label="Scroll to About"
+      <Link
+        href="/about"
+        aria-label="Go to the rest of the portfolio"
         className="mx-auto mt-16 flex w-fit animate-bounce items-center justify-center text-muted"
       >
         <ArrowDown size={22} />
-      </a>
+      </Link>
     </section>
   );
 }

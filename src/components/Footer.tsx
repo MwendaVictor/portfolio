@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Mail } from "lucide-react";
 import { personal, socials, footer } from "@/data/content";
 import { Container } from "@/components/ui/Section";
@@ -16,9 +17,9 @@ export default function Footer() {
   return (
     <footer className="border-t border-border bg-background-elevated">
       <Container className="flex flex-col items-center gap-6 py-12 text-center">
-        <a href="#home" className="font-display text-lg font-semibold text-brand-white">
+        <Link href="/" className="font-display text-lg font-semibold text-brand-white">
           Victor<span className="text-gradient">.dev</span>
-        </a>
+        </Link>
 
         <div className="flex flex-wrap items-center justify-center gap-4">
           {socials.map((social) => {
