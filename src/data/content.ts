@@ -1,7 +1,7 @@
 // Single source of truth for all portfolio content.
 // Edit this file to update copy across the site (including the generated resume PDF).
 
-export const siteUrl = "https://portfolio-victor-mwendas-projects.vercel.app";
+export const siteUrl = "https://victor-mwenda.vercel.app";
 
 export const personal = {
   name: "Victor Mwenda",
